@@ -1,10 +1,15 @@
 require('dotenv').config();
+const dns = require('dns');
+if (dns.getServers().includes('127.0.0.1') || dns.getServers().includes('::1') || dns.getServers().length === 0) {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+}
 const express=require('express')
 const app=express()
 const userRoute=require('./Routes/user')
 const contactRouter=require('./Routes/contact')
 const mongoose=require('mongoose')
 const bodyParser = require('body-parser')
+const fileUpload=require('express-fileupload')
 
 // mongoose.connect('')
 // .then(()=>{bs
@@ -28,6 +33,10 @@ const connectWithDatabase=async()=>{
 }
 connectWithDatabase()
 app.use(bodyParser.urlencoded())
+app.use(fileUpload({
+    useTempFiles : true,
+    tempFileDir : '/tmp/'
+}));
 app.use(bodyParser.json())
 app.use('/user',userRoute)
 app.use('/contact',contactRouter)
