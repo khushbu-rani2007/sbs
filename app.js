@@ -4,6 +4,8 @@ if (dns.getServers().includes('127.0.0.1') || dns.getServers().includes('::1') |
   dns.setServers(['8.8.8.8', '1.1.1.1']);
 }
 const express=require('express')
+const cors = require("cors");
+
 const app=express()
 const userRoute=require('./Routes/user')
 const contactRouter=require('./Routes/contact')
@@ -37,6 +39,8 @@ app.use(fileUpload({
     useTempFiles : true,
     tempFileDir : '/tmp/'
 }));
+
+app.use(cors());
 app.use(bodyParser.json())
 app.use('/user',userRoute)
 app.use('/contact',contactRouter)

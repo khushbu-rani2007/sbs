@@ -9,7 +9,7 @@ Router.post('/signup',async(req,res)=>{
     {
         console.log(req.body)
       const user=await User.find({email:req.body.email})
-      if(user.lenght>0)
+      if(user.length>0)
       {
         return res.status(200).json({
             error:"email already registered....."
@@ -57,7 +57,7 @@ Router.post('/login',async(req,res)=>{
       console.log(user)
       if(user.length==0)
       {
-        return res.Status(500).json({
+        return res.status(500).json({
             error:'email not registered....'
         })
       }
